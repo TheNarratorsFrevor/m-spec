@@ -118,16 +118,20 @@ of that file.
 
 ## Accuracy and limits
 
-Measured on pairs the tool was not tuned on (new HTML pages rendered in Firefox and Chromium, new drawn designs, and
-edits of real screenshots):
+Measured on 298 pairs the tool was never tuned on (eight new HTML pages rendered in Firefox and Chromium, and edits
+of real screenshots), built to be hard: long wrapping text, low-texture photos, changed card counts, everything at once.
 
 | | Correct |
 |---|---|
-| Drift called DRIFT | 132 / 147 |
-| In-spec called IN_SPEC | 79 / 105 |
+| Drift called DRIFT | 134 / 139 |
+| In-spec called IN_SPEC | 68 / 159 |
 
-So it rarely misses real drift, but it raises false alarms on roughly a quarter of unseen in-spec pages. Read a DRIFT
-verdict as "look at the overlay", not as proof.
+So it rarely misses real drift, but on hostile unseen in-spec pages it raises a false alarm more often than not. Read a
+DRIFT verdict as "look at the overlay", not as proof; IN_SPEC is the trustworthy answer.
+
+By kind of data change, in-spec pairs pass roughly as follows: same data, other numbers, other textured photos and
+more or fewer rows on a page that grows: mostly pass. Other text of similar length, chart values, low-texture photos:
+about half. Text that wraps onto more lines, or a different number of cards on a page of the same height: mostly fail.
 
 Known causes of false alarms:
 
